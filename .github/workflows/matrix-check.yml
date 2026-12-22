@@ -1,0 +1,25 @@
+name: Matrix Gradle Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build with Gradle
+        run: gradle build -x test
+
+  verify:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "All OS builds passed."
